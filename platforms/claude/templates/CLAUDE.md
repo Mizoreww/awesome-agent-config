@@ -78,4 +78,4 @@ When making version-level changes to a project (new features, major refactors, a
 
 ## Code Review
 
-Use the user's selected review workflow. When installed and configured, use `adversarial-review` for cross-model review or Matt Pocock's `code-review` for Standards/Spec review. If the selected workflow is unavailable, explain the missing prerequisite and review with available tools; install additional capabilities only when selected.
+Use Claude Code's built-in `/code-review`. For important changes, suggest that the user runs `/pstack:interrogate` when pstack is installed; that skill starts only when the user types it. If the user names another review workflow, use that one. If no review command is available, review the diff directly and say so.

@@ -1,5 +1,43 @@
 # 变更记录
 
+## [5.0.0] - 2026-12-24
+
+### Features
+- 新增 poteto（Lauren Tan）的 `pstack`。两端均推荐。Claude 使用原生插件 `pstack@cursor-plugins`，Codex 使用非官方移植版 `pstack@open-pstack`。
+- Academic Research 新增 `good-paper-taste`，两端均推荐。上游 prompt 未声明许可证，`platforms/sources.md#good-paper-taste` 只保存链接与安装配方，不复制原文。
+- 新增 `matt-core`：Matt Pocock 合集中推荐的 `grill-me`、`grill-with-docs`、`handoff`，以及依赖 `grilling`、`domain-modeling`，固定在 v1.3.2（`d1478fcb140db0b93c0c8df17bcfd311844749d0`），两端均推荐。`matt-workflow` 保留为 27 个 skill 的整套合集。
+- 两份 README 的致谢改为 poteto 的 X、Matt Pocock 的 YouTube 频道和 Nikolas Barwicki 的 *Pocock's flow, Poteto's rules*，移除原有六条链接。
+
+### Changed
+- Claude 与 Codex 共用同一套作者推荐，`catalog.md` 只保留一个推荐列。
+- `rules-writing-style` 增加 Codex 安装方式并标记推荐，内容合并为全局 AGENTS.md 的一节。源文件从 `platforms/claude/templates/rules/writing-style.md` 移到 `platforms/writing-style.md`。
+- `matt-workflow` 与 `frontend-design` 保留为可选项，取消推荐。Codex 的 `matt-workflow` 由固定的 v1.1.0 精选源码改为上游原生插件。
+- 全局指令模板与仓库规则改用 agent 自带的代码审查。
+- `skills/edit-config/SKILL.md` 从约 5.3 KB 减到约 2.0 KB，保留安全与来源规则。
+- 活动目录为 16 个 ID，推荐 9 项（此前为 39 个 ID，Claude 推荐 20 项、Codex 推荐 18 项）。
+
+### Removed
+- 26 个目录 ID：`settings`、`permissions`、`statusline`、`rules-python`、`rules-typescript`、`rules-golang`、`claude-pr-review`、`matt-code-review`、`adversarial-review`、`codex-in-claude`、`karpathy`、`superpowers`、`code-simplifier`、`context7`、`playwright`、`documents`、`examples`、`humanizer`、`humanizer-zh`、`lieflat-charts`、`claude-health`、`ai-research`、`deepxiv-cli`、`deepxiv-trending-digest`、`deepxiv-baseline-table`、`openai-docs`。
+- Language Rules、Review、Integrations、Memory & Lifestyle、MCP Servers 五个不再有条目的分类。
+- 两端的设置、权限与状态栏模板，`platforms/claude/templates/hooks/statusline.sh`、随附的 MesloLGS NF 字体、`assets/statusline.png`、`docs/superpowers/`（两份状态栏设计文档），以及 README 的默认设置一节。
+- README 的示例一节与 `images/claude-code-demo.png`（截图含已移除的状态栏），以及 README 中提到已退役条目的说明。
+- `platforms/claude/templates/rules/{python,typescript,golang}/` 与规则目录的 README。
+- 两端 `adversarial-review` 源码、示例文档与图片，`platforms/codex/templates/mcp/`、`scripts/check_mcp.py` 和 `scripts/stage_lieflat.py`。README 同步测试改为 `tests/test_readme_sync.py`。
+
+### Design Rationale
+- 作者核对本机使用记录后保留实际使用的条目。多数被移除的条目很少使用或没有使用记录，或 agent 已自带同类能力。
+- 作者在所有 agent 上使用同一套推荐设置。安装渠道的差异写在条目说明里，不影响推荐。Codex 没有存放自然语言规则的目录，因此写作规则合并进 AGENTS.md。
+- pstack 作为主要工作流包，它覆盖了 Matt 合集中的多数开发类 skill。推荐的 Matt skill 用于动手前追问方案和向新会话交接工作。
+- 模型、权限与状态栏属于个人设置。Codex 模板固定的模型早于作者实际使用的版本，Claude Code 对 Opus 5.5 及以上忽略模板中的 `effortLevel`；Claude 状态栏脚本会读取登录凭据来查询用量，并附带约 10 MB 字体。
+- 语言规则的内容是当前模型已掌握的通用约定，并且会在每个会话中加载。
+
+### Notes & Caveats
+- 已有安装保留原状，普通更新不卸载、不重装、不升级退役条目。卸载方式见 `docs/migration.md#catalogue-slimming`。
+- 已安装的模型、权限与状态栏设置保留原值。
+- 已安装的全局 CLAUDE.md 或 AGENTS.md 可能仍要求使用已退役的审查 skill，该段需要在用户同意后单独修改。
+- 同一个 agent 在 `matt-core` 与 `matt-workflow` 中只选一个，合集已包含这些 skill。
+- Claude Code 中只安装 `pstack@cursor-plugins` 与 `pstack@open-pstack` 其中一个，两者共用 `pstack:` 前缀。
+
 ## [4.2.0] - 2026-10-09
 
 ### Features

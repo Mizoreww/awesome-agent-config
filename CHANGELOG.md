@@ -1,5 +1,43 @@
 # Changelog
 
+## [5.0.0] - 2026-12-24
+
+### Features
+- Add `pstack` by poteto (Lauren Tan). It is recommended on both agents. Claude uses the native plugin `pstack@cursor-plugins`; Codex uses the unofficial port `pstack@open-pstack`.
+- Add `good-paper-taste` to Academic Research, recommended on both agents. The upstream prompt has no license, so `platforms/sources.md#good-paper-taste` holds a link and a recipe and the text is not copied.
+- Add `matt-core`: the recommended skills of Matt Pocock's collection, `grill-me`, `grill-with-docs` and `handoff`, with their dependencies `grilling` and `domain-modeling`. It is pinned to v1.3.2 (`d1478fcb140db0b93c0c8df17bcfd311844749d0`) and recommended on both agents. `matt-workflow` stays available as the whole 27-skill collection.
+- Both README acknowledgement sections now list poteto on X, Matt Pocock's YouTube channel and Nikolas Barwicki's *Pocock's flow, Poteto's rules*. The six earlier links are removed.
+
+### Changed
+- Claude and Codex now share one set of author recommendations. `catalog.md` has a single recommendation column.
+- `rules-writing-style` is available and recommended on Codex, as a section of the global AGENTS.md. Its source moves from `platforms/claude/templates/rules/writing-style.md` to `platforms/writing-style.md`.
+- `matt-workflow` and `frontend-design` stay available and are no longer recommended. `matt-workflow` on Codex now uses the upstream native plugin instead of the pinned v1.1.0 selection.
+- The global instruction templates and the repository rules use each agent's built-in code review.
+- `skills/edit-config/SKILL.md` is reduced from about 5.3 KB to about 2.0 KB. The safety and source rules are kept.
+- The catalogue has 16 active IDs and 9 recommendations (previously 39 IDs, with 20 recommendations for Claude and 18 for Codex).
+
+### Removed
+- 26 catalogue IDs: `settings`, `permissions`, `statusline`, `rules-python`, `rules-typescript`, `rules-golang`, `claude-pr-review`, `matt-code-review`, `adversarial-review`, `codex-in-claude`, `karpathy`, `superpowers`, `code-simplifier`, `context7`, `playwright`, `documents`, `examples`, `humanizer`, `humanizer-zh`, `lieflat-charts`, `claude-health`, `ai-research`, `deepxiv-cli`, `deepxiv-trending-digest`, `deepxiv-baseline-table` and `openai-docs`.
+- The Language Rules, Review, Integrations, Memory & Lifestyle and MCP Servers categories, which have no remaining entries.
+- The settings, permissions and status line templates of both agents, `platforms/claude/templates/hooks/statusline.sh`, the bundled MesloLGS NF fonts, `assets/statusline.png`, `docs/superpowers/` (two design notes about the status line) and the README section on settings defaults.
+- The README showcase section and `images/claude-code-demo.png` (the screenshot includes the removed status line), and README wording about retired entries.
+- `platforms/claude/templates/rules/{python,typescript,golang}/` and the rules README.
+- Both `adversarial-review` sources, its showcase and images, `platforms/codex/templates/mcp/`, `scripts/check_mcp.py` and `scripts/stage_lieflat.py`. The README sync test moves to `tests/test_readme_sync.py`.
+
+### Design Rationale
+- The author checked local usage records and kept the entries that are in use. Most removed entries had little or no recorded use, or the agent now has the same capability built in.
+- The author uses the same recommended setup on every agent. Differences in the install route are described in the entry and do not change the recommendation. Codex has no directory for natural-language rules, so the writing rule goes into AGENTS.md.
+- pstack is the main workflow pack. It covers most of the development skills in Matt's collection. The recommended Matt skills cover questioning a plan before work starts and handing work to a new session.
+- Model, permission and status line settings are personal choices. The Codex template pinned an older model than the author uses, and Claude Code ignores the template's `effortLevel` for Opus 5.5 and later. The Claude status line script read the login credential to query usage and came with about 10 MB of fonts.
+- The language rules repeated common conventions that current models already follow, and they loaded into every session.
+
+### Notes & Caveats
+- Existing installations stay in place. Ordinary updates do not remove, reinstall or upgrade retired items. Removal follows `docs/migration.md#catalogue-slimming`.
+- Installed model, permission and status line settings keep their values.
+- An installed global CLAUDE.md or AGENTS.md may still require a retired review skill. Update that section separately, with the user's consent.
+- Choose either `matt-core` or `matt-workflow` for one agent. The collection already contains these skills.
+- Install only one of `pstack@cursor-plugins` and `pstack@open-pstack` in Claude Code, because both use the `pstack:` prefix.
+
 ## [4.2.0] - 2026-10-09
 
 ### Features

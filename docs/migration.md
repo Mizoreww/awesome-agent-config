@@ -43,7 +43,7 @@
 | --- | --- | --- |
 | 两端 humanizer、humanizer-zh、neat-freak、paper-reading、storage-analyzer | skills/同名目录 | 两端原始文件完全相同，保留共同副本 |
 | main adversarial-review | platforms/claude/skills/adversarial-review | 保留 main 专属全文与 references |
-| codex adversarial-review | platforms/codex/skills/adversarial-review | 保留历史全文与 references；Codex 当前审查策略采用 Matt code-review，因此不列为可安装项 |
+| codex adversarial-review | platforms/codex/skills/adversarial-review | 保留历史全文与 references，不列为可安装项 |
 | codex handoff | platforms/codex/skills/handoff | 首次保留定制版本；现按用户选择改为 Matt 上游成员 |
 | main update-config | platforms/claude/skills/update-config | 保留调用名，入口改为对话维护 |
 | codex update | platforms/codex/skills/update | 保留 update_config 调用名，入口改为对话维护 |
@@ -58,20 +58,17 @@ root lessons.md 保留本仓库纠错历史，安装使用各自 platforms/claud
 | --- | --- |
 | edit-config | 自有源码保存在本仓库，两端共用 |
 | paper-reading | 2026-10-09 退役，源码、测试与示例文档移出仓库；见[退役说明](#paper-reading) |
-| storage-analyzer、adversarial-review | 保留定制源码及上游署名；Codex 历史 adversarial-review 仍不作为安装项 |
-| humanizer、humanizer-zh、neat-freak | 移除原样副本，稳定 ID 与能力保留；从 [第三方上游](../platforms/sources.md#writing) 安装 |
-| handoff | 移除独立副本与选择，统一使用 Matt 包中的上游成员 |
+| storage-analyzer | 保留定制源码及上游署名 |
+| adversarial-review | 2026-12-24 退役，两端源码与示例文档移出仓库；见[目录精简](#catalogue-slimming) |
+| neat-freak | 移除原样副本，稳定 ID 与能力保留；从 [第三方上游](../platforms/sources.md#writing) 安装 |
+| humanizer、humanizer-zh | 原样副本先移出仓库，条目于 2026-12-24 退役 |
+| handoff | 移除独立副本与选择，统一使用 Matt 上游版本 |
 
-已有第三方本地副本不会因仓库移除 vendored 目录而自动卸载。按当前上游配方更新或切换原生插件前，核对原版本、归属和本地修改；原有 Humanizer 2.2.0 升到当前 3.0.0 需说明差异。原样保存 neat-freak 的快照测试随 vendored 目录退役，源码下载与完整资源验证在隔离目录进行。
+已有第三方本地副本不会因仓库移除 vendored 目录而自动卸载。按当前上游配方更新或切换原生插件前，核对原版本、归属和本地修改。原样保存 neat-freak 的快照测试随 vendored 目录退役，源码下载与完整资源验证在隔离目录进行。
 
 ## 外部获取的能力
 
-本地目录不是安装能力的全集。[catalog.md](../catalog.md) 和 [sources.md](../platforms/sources.md) 还覆盖：
-
-- main settings 中的 20 个原生插件 selector（15 个启用、5 个关闭）加上安装菜单的 Matt 插件，共 21 个可选插件，以及 DeepXiv、ResearchStudio Idea 和 lieflat-charts 源码入口。其中 claude-mem 已退役，见下方。
-- Codex 的 Matt v1.1.0 工作流目前包含上游 handoff 共二十项，另有独立 code-review；Superpowers 十四项；Karpathy。原 PUA 三项的退役见下方。
-- Anthropic 文档四项、Codex examples 精选三项、独立 frontend-design；frontend-slides、PPT Master。
-- AI Research 原六组精选（24 项）已全部纳入新的两端统一 31 项整包；另外保留 DeepXiv 三项、ResearchStudio Idea 三项与 Reel 五项，以及既有 MCP 配置能力。
+本地目录不是安装能力的全集，[catalog.md](../catalog.md) 和 [sources.md](../platforms/sources.md) 记录从上游获取的条目。首次合并时覆盖两端历史菜单中的全部插件与源码入口，其中多数条目已于 2026-12-24 退役，见[目录精简](#catalogue-slimming)。
 
 旧脚本的 `LEGACY_CLEANUP_SKILLS`、`MATTPOCOCK_LEGACY_SKILLS` 和已禁用/移除的插件名单属于历史清理规则，不是当时活跃安装项。它们不重新加入可选清单；迁移也不会自动删除用户仍保留的历史内容。
 
@@ -79,13 +76,13 @@ root lessons.md 保留本仓库纠错历史，安装使用各自 platforms/claud
 
 ## 配置变化
 
-根目录 AGENTS.md/CLAUDE.md 仅指导本仓库工作；原全局模板移入 platforms。settings、权限、状态栏、记忆 hooks 和 MCP 分开选择，防止装一项时顺带启用其他能力。Codex 自定义子 agent 预设现已退役，处理方式见下方。
+根目录 AGENTS.md/CLAUDE.md 仅指导本仓库工作；原全局模板移入 platforms。记忆 hooks 单独合并，防止装一项时顺带启用其他能力；settings、权限与状态栏已于 2026-12-24 退役。Codex 自定义子 agent 预设现已退役，处理方式见下方。
 
-Claude 全局模板按可用 Python 环境和已选审查工作流执行；原指令中的强制 Conda 和固定 review 依赖改为条件规则。Claude 规则、字体与状态栏仍可选择，路径支持实际配置目录。
+Claude 全局模板按可用 Python 环境和已选审查工作流执行；原指令中的强制 Conda 和固定 review 依赖改为条件规则。Claude 写作规则仍可选择，路径支持实际配置目录。
 
 Codex 关闭 `desktop.external-agent-import-sync-enabled`。旧 `model_instructions_file = "lessons.md"` 会替换模型内置指令，改为 AGENTS 显式读取 global/project lessons；部署新指令后才移除这个确切旧值。其他自定义 model_instructions_file 保留。
 
-外部集成优先原生插件/MCP；旧 npx skill 拉取改为完整源码的明确路径。Playwright 固定 0.0.78 并保留旧 Node 兼容 launcher。ResearchStudio/PPT Master 只准备源码和必要适配，业务依赖留到首次调用。
+外部集成优先原生插件/MCP；旧 npx skill 拉取改为完整源码的明确路径。ResearchStudio/PPT Master 只准备源码和必要适配，业务依赖留到首次调用。
 
 ## 已有用户如何迁移
 
@@ -101,7 +98,36 @@ Codex 关闭 `desktop.external-agent-import-sync-enabled`。旧 `model_instructi
 
 ## 条目退役与改名
 
-活动目录现为 39 个 ID。更新遇到目录中消失的已选 ID 时，保留其现状与记录并提示处理方式，用户明确要求后才迁移或卸载。以后每次改名、替换或退役在此追加映射。
+活动目录现为 16 个 ID。更新遇到目录中消失的已选 ID 时，保留其现状与记录并提示处理方式，用户明确要求后才迁移或卸载。以后每次改名、替换或退役在此追加映射。
+
+<a id="catalogue-slimming"></a>
+### 2026-12-24 目录精简
+
+作者根据实际使用情况退役 26 个 ID。`替代方式`一列只说明现有能力，更新时不自动安装。
+
+| 退役 ID | 替代方式 |
+| --- | --- |
+| claude-pr-review、matt-code-review、adversarial-review | agent 自带的审查功能；Claude 可手动运行 `/pstack:interrogate` |
+| codex-in-claude | 直接使用 Codex |
+| karpathy、superpowers、code-simplifier | pstack 与 matt-workflow |
+| context7、openai-docs | agent 自带的网页检索与文档读取 |
+| playwright | client 自带的浏览器工具；需要 Playwright MCP 时按其上游说明自行注册 |
+| documents、examples | client 内置的文档能力；examples 无对应替代 |
+| humanizer、humanizer-zh | rules-writing-style |
+| lieflat-charts | Claude Code 内置的 dataviz |
+| settings、permissions、statusline | 无；由用户在 client 中自行设置，Codex 使用原生状态栏 |
+| rules-python、rules-typescript、rules-golang | 无；内容是模型已掌握的通用约定，项目约定写入该项目的 CLAUDE.md |
+| claude-health、ai-research、deepxiv-cli、deepxiv-trending-digest、deepxiv-baseline-table | 无 |
+
+同一次调整还包括：
+
+- Matt 合集保留。新增 `matt-core`，包含推荐的 grill-me、grill-with-docs、handoff 及其依赖 grilling、domain-modeling；`matt-workflow` 仍为整套合集，取消推荐，Codex 渠道改为上游原生插件。已有的 `matt-workflow` 安装（包括 Codex 的 v1.1.0 二十项源码）保留原范围和版本，不自动改为 matt-core 或插件。从 v1.1.0 升级时注意：domain-modeling 与 grill-with-docs 的术语表文件名由 `CONTEXT.md` 改为 `GLOSSARY.md`，新版只读取后者，已有文件需要按项目改名。
+- `frontend-design` 取消推荐，仍可选择。
+- 新增 `pstack` 和 `good-paper-taste`。
+- 已安装的模型、权限和状态栏设置保留原值，由用户自行管理。用户明确要求移除旧 Claude 状态栏时，删除 `settings.json` 中指向 `hooks/statusline.sh` 的 `statusLine` 键，再移除未修改的脚本；字体可能被其他程序使用，默认保留。
+- 删除 `scripts/check_mcp.py`、`scripts/stage_lieflat.py` 与 `platforms/codex/templates/mcp/`。
+
+已有选择标记为退役，保留实际安装状态、来源与文件记录，普通更新不重装或升级。用户明确要求卸载时，插件和 MCP 使用原生命令移除，自管 skill 核对归属与本地修改后移除；登录凭据、API key 与共享连接保留。全局指令中引用已卸载审查 skill 的段落需要同步修改，修改前取得用户同意。
 
 <a id="paper-reading"></a>
 ### paper-reading 退役
@@ -138,7 +164,7 @@ Codex 关闭 `desktop.external-agent-import-sync-enabled`。旧 `model_instructi
 <a id="common-rules"></a>
 ### rules-common → rules-writing-style
 
-原 Common rules 的 agents、coding-style、git-workflow、hooks、patterns、performance、security、testing 八个文件全部退役。新 `rules-writing-style` 只安装 `rules/writing-style.md`，包含完整英文写作要求及示例；Python / TypeScript / Go 规则仍独立可选，已解除对 Common 文件的引用。
+原 Common rules 的 agents、coding-style、git-workflow、hooks、patterns、performance、security、testing 八个文件全部退役。新 `rules-writing-style` 在 Claude 只安装 `rules/writing-style.md`，在 Codex 合并为全局 AGENTS.md 的一节，包含完整英文写作要求及示例；Python / TypeScript / Go 规则已于 2026-12-24 退役，见[目录精简](#catalogue-slimming)。
 
 旧 `rules-common` 选择不自动视作已安装新规则。用户选择替换后，先部署并验证新文件，再按明确移除请求处理上述旧文件。文件工具若记录的是整个 `rules/common` 目录，先检查所有权、hash 与实际成员；已有定制或额外文件时保留并准备逐文件处理，不能直接删除整个用户目录。不要从其他渠道重新安装旧 Common rules。
 
@@ -154,24 +180,16 @@ Codex 关闭 `desktop.external-agent-import-sync-enabled`。旧 `model_instructi
 <a id="handoff"></a>
 ### handoff → matt-workflow 成员
 
-handoff 已取消独立设置，两平台均由 Matt 包提供。新装 Matt 包时展示其 handoff 成员；旧 Matt 选择的成员记录若尚无 handoff，先说明新增范围，再按用户选择更新。
+handoff 已取消独立设置，两平台均由 matt-core（五个 skill）或 matt-workflow（整套合集）提供。旧选择的成员记录若尚无 handoff，先说明新增范围，再按用户选择更新。
 
-检测到旧独立 handoff 时，说明迁移将改为 Matt 上游版本，并展示包的完整范围；不能仅因旧 ID 存在就自动安装整个 Matt 包。用户选择迁移后，在隔离目录验证上游 handoff，核对旧 skills/handoff 的归属与修改；未修改的自管副本可受控替换并把归属改为 matt-workflow，外部或已修改副本先保留并准备具体合并。Claude 插件渠道切换时也先验证新包，再按明确移除选择处理旧副本。
+检测到旧独立 handoff 时，说明迁移将改为 Matt 上游版本，并展示所选条目的成员；不能仅因旧 ID 存在就自动安装其他成员。用户选择迁移后，在隔离目录验证上游 handoff，核对旧 skills/handoff 的归属与修改；未修改的自管副本可受控替换并把归属改为所选条目，外部或已修改副本先保留并准备具体合并。Claude 插件渠道切换时也先验证新包，再按明确移除选择处理旧副本。
 
-验证成功后，将旧 ID 标记已迁移并保留对应记录，活动选择指向 matt-workflow。未选择迁移时记录“旧独立安装保留”，不报告更新成功。新入口只有 Matt 包，不再提供独立 handoff 配方。
+验证成功后，将旧 ID 标记已迁移并保留对应记录，活动选择指向所选条目。未选择迁移时记录“旧独立安装保留”，不报告更新成功。新入口为 matt-core 或 matt-workflow，不再提供独立 handoff 配方。
 
 <a id="ai-research"></a>
-### 六个 AI Research ID → ai-research 整包
+### 六个 AI Research ID 与 ai-research
 
-旧 `tokenization`、`fine-tuning`、`post-training`、`inference-serving`、`distributed-training`、`optimization` 合并为一个新选择 `ai-research`；原组名继续用于解释整包组件。新用户只选择一个编号，两端均安装上游这六组完整的 31 项，安装记录按整包及其组件保存。
-
-已有单组或部分组选择保持原范围：根据记录核实、更新对应的原生 selector 或源码成员，不因目录合并而补装其他组。用户明确选择新整包后，展示实际差异、复用已有组件，再补装缺项。只有原六组已选择且实际范围等于完整 31 项时，才可以仅关联新的整包选择，保留原组件的文件归属和安装历史，无需重装。
-
-Codex 旧六组共 24 项，仍属于待迁移的部分范围。新整包增加 miles-rl-training、slime-rl-training、torchforge-rl-training、huggingface-accelerate、pytorch-lightning、hqq-quantization、ml-training-recipes 七项；作者更新目录不等于已有用户同意补装。没有逐成员记录时先核对真实目录/manifest，不能只看旧六个 ID 齐全就标记 31 项完成。用户保持旧范围时沿用对应固定源码成员；原生组件会增加成员时先说明并等待选择。
-
-源码切换原生插件时，先在隔离目录验证新包；核对旧副本的归属、本地修改及调用名变化，再按明确迁移选择处理重复副本。外部或已修改目录先保留，切换完成前不把两个提供方都记作活动成功。
-
-原记录中的本地修改、外部安装和部分失败状态一并保留；只有全部所选成员验证完成才标记整包完成。明确请求卸载时逐组件检查创建归属，不因为合并 ID 获得外部内容的删除权。
+旧 `tokenization`、`fine-tuning`、`post-training`、`inference-serving`、`distributed-training`、`optimization` 曾合并为 `ai-research` 整包（31 项），整包于 2026-12-24 退役，处理方式见[目录精简](#catalogue-slimming)。旧的单组、24 项或 31 项安装均保留原范围与归属记录。明确请求卸载时逐组件检查创建归属，不因为合并过 ID 获得外部内容的删除权。
 
 ## 支持边界
 

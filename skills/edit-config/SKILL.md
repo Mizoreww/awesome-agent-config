@@ -5,40 +5,18 @@ description: Inspect, add, change, remove, repair, or update Claude and Codex co
 
 # Edit agent configuration
 
-This skill serves both Claude and Codex and tracks one repository branch:
+Source: `https://github.com/Mizoreww/awesome-agent-config.git`, branch `main`.
 
-- Repository: `https://github.com/Mizoreww/awesome-agent-config.git`
-- Branch: `main`
+## Inspect
 
-## 1. Identify the request and target
+Target the current agent unless the user names another. Read its actual home (`CLAUDE_CONFIG_DIR` / `CODEX_HOME`), `agent-config/selection.json`, `agent-config/files.json`, and the native plugin and MCP lists. Answer in the conversation and redact credentials. A query writes nothing.
 
-Distinguish inspection from modification, and repository edits from changes to an installed agent. Default to the current conversation's agent; target both only when requested. Resolve the actual `CLAUDE_CONFIG_DIR`, `CODEX_HOME`, or user-selected home. Read relevant configuration, `agent-config/selection.json`, and `agent-config/files.json` when present; use native lists to verify installed state. Redact credentials.
+## Change
 
-For inspection, report current values, selected content, sources, differences, and pending items directly in the conversation as relevant. Export a document only when requested. Reading configuration does not authorize writing receipts, changing settings, installing dependencies, or disabling imports. Stop when the query is answered unless the user also requested a change.
-
-Completion: the operation, target, existing state, and authorization are clear.
-
-## 2. Resolve the branch for changes
-
-Fetch the branch above into a fresh temporary checkout and resolve its full commit SHA. Use files from that same SHA throughout an installation/update operation. Preserve existing user checkouts and local edits. A missing branch or incompatible layout is an error; report it without substituting another branch or the remote default.
-
-For installed configuration, compare the receipt's repository URL and update policy with this target. Read [repository identity and migration](../../docs/migration.md#repository-identity) from the resolved source: equivalent HTTPS/SSH URLs and the documented repository rename identify the same source. Matching branch records can proceed; a default-branch policy can proceed when the remote default resolves to main, preserving that policy. Missing source metadata uses this skill's explicit target without inventing installation ownership. A conflicting fork, branch (including agent-config-for-agents), pinned commit, or local source remains unchanged until the user chooses migration; reuse an already explicit migration request instead of asking again. Record the previous source when migrating, and keep all selections, hashes, and backups.
-
-For repository edits, use the user's designated checkout on main or their chosen work branch, verify its repository and branch, and read its current `MAINTAIN.md`. Preserve authorized uncommitted changes and work with them. Installation changes still use a single resolved source as described above.
-
-Completion: the source, revision, and any source migration are established.
-
-## 3. Apply the requested operation
-
-- **Installed configuration:** read `INSTALL.md`, `catalog.md`, and the target platform's README from the resolved source. Follow their native plugin/MCP, protected file, and verification procedures. Default to recorded selections. For additions or changed selections, follow `INSTALL.md`'s `choose-options` procedure: show the target agent's complete supported catalogue directly in the conversation, with category grouping, continuous item numbers, useful descriptions, author recommendations and installed status. Prefer a real multi-select question tool when available; otherwise accept multiple numbers or names in chat. Export a selection document only when requested. Reuse explicit choices; wait for an actual response when choices are missing. Recommendations do not authorize installation.
-- **Repository configuration:** follow `MAINTAIN.md` for templates, skills, catalogue entries, recommendations, and documentation. Editing repository files does not modify an agent home.
-
-Handle retired or renamed IDs using `docs/migration.md`. Omitted selections remain installed. Removal requires an explicit request and ownership checks. Preserve upstream revision constraints, local customizations, credentials, hooks, memory databases, and each agent's real lessons. Continue within the user's existing authorization.
-
-Completion: each requested change has an actual result, including failures and pending steps.
-
-## 4. Verify and record
-
-Verify the changed files or native resources. For installed changes, record the canonical `repository.url`, actual `repository.revision`, and the policy established in step 2: `repository.update = {"kind":"branch","ref":"main"}` for the explicit target, or the retained `{"kind":"default-branch"}` policy. Preserve previous source metadata when normalizing the renamed URL, plus per-item revisions and provenance. Repository edits follow their own commit and validation workflow. A repository version alone does not establish installation success.
-
-Report what changed and what remains pending. Keep the two agent homes and their records independent. The old `update-config` / `update_config` names migrate to this skill through the repository's migration instructions.
+1. Fetch the branch into a new temporary checkout and resolve its commit SHA. Use that one SHA for the whole operation. If the branch is missing or the layout does not match, report it and stop.
+2. Choose the route:
+   - Installed configuration: follow `INSTALL.md`, `catalog.md` and the platform README. Reuse the recorded selections.
+   - This repository: follow `MAINTAIN.md` in the user's checkout, and keep their uncommitted work. Repository edits do not change an agent home.
+3. If the recorded source is another fork, branch, pinned commit or local path, keep it until the user chooses to migrate. `docs/migration.md` defines equivalent URLs, the `default-branch` policy, and retired or renamed IDs, including `update-config` and `update_config`.
+4. Keep local edits, credentials, hooks, memory databases, real lessons and items the user did not mention. Remove an item only when the user asks for it and its ownership is clear. An author recommendation does not authorize installation.
+5. Verify the actual files and native state. For installed changes, record the repository URL, SHA, update policy and per-item result in `selection.json`, and keep the earlier source history. Report what changed, what failed and what is pending.

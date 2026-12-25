@@ -1,3 +1,0 @@
-# Explicit opt-in for trusted environments.
-approval_policy = "never"
-sandbox_mode = "danger-full-access"

@@ -12,7 +12,7 @@
 
 当前开发与发布主线是 main；按用户指定在 main 或新的工作分支上修改。archive/legacy-* 保存旧分支历史，具体映射见[主线迁移](docs/migration.md#repository-identity)。
 
-先确认源码归属：第三方原版只维护上游安装方式，不复制进本仓库；作者自有 skill 留在这里。作者明确维护的定制衍生版也可保留完整源码，附上游署名和本地修改说明。handoff 仅属于 Matt 工作流包，使用该包的上游版本。
+先确认源码归属：第三方原版只维护上游安装方式，不复制进本仓库；作者自有 skill 留在这里。作者明确维护的定制衍生版也可保留完整源码，附上游署名和本地修改说明。handoff 只使用 Matt 的上游版本。
 
 完成条件：明确涉及的稳定 ID、支持的 agent、成员范围、来源与变更原因。
 
@@ -25,7 +25,7 @@
 | 修改 skill | 编辑本仓库的完整源码及受影响资源；同步必要的平台适配，保留用户要求的定制 |
 | 更新上游 | 比较当前记录与拟升级 revision 的成员、入口、资源、许可及兼容性；更新来源记录和必要适配，在隔离目录验证后提交 |
 | 删除或改名 | 清理活动目录、当前文档链接及安装配方；稳定 ID 不复用于别的能力，改名保留旧 ID 的迁移说明 |
-| 修改推荐 | 仅按作者明确指定的名单更新 catalog 对应 agent 的推荐列；同步 README 标记 |
+| 修改推荐 | 仅按作者明确指定的名单更新 catalog 的推荐列；所有 agent 共用同一套推荐，README 的两个平台列同时标记 ★。推荐项在某个 agent 上没有安装方式时先补上；渠道差异（如非官方移植）写进说明，不影响推荐 |
 | 修改配置或记忆规则 | 分别修改 Claude / Codex 模板与平台说明；保持各自的全局指令、lessons 模板及项目记忆位置一致 |
 
 上游原生包扩展成员时，说明新增范围，保留已有用户的选择边界。ResearchStudio Idea/Reel、PPT Master 继续只部署完整源码和必要适配，业务依赖由首次调用准备。通用脚本只承担明确文件操作，复杂选择由 agent 完成。
@@ -35,7 +35,7 @@
 ## 3. 同步用户与 Agent 的入口
 
 - `catalog.md` 是稳定 ID、分类、支持范围、作者推荐和安装渠道的权威目录。
-- `README.md` 与 `README.zh-CN.md` 是面向用户的同一份完整介绍：保留 Core、Language Rules、Review、Workflow、Integrations、Design & Content、Slides、Memory & Lifestyle、Storage、Academic Research、MCP Servers 的分类顺序，更新用途、来源、平台支持及推荐标记。
+- `README.md` 与 `README.zh-CN.md` 是面向用户的同一份完整介绍：保留 Core、Workflow、Design & Content、Slides、Storage、Academic Research 的分类顺序，更新用途、来源、平台支持及推荐标记。
 - 平台说明 / `sources.md` 集中保存具体安装配方；README 与 catalog 链接到它们，避免再复制命令。涉及通用安装行为时同步 INSTALL；版本级变化同步 VERSION 与双语 CHANGELOG。
 - 移除或替换活动 ID 时，在 [迁移说明](docs/migration.md) 新增旧 ID → 新 ID / 退役原因与处理方式。安装记录中的旧 ID 需被识别、解释并保留；只有用户要求移除才卸载已有副本。
 
@@ -47,6 +47,6 @@
 
 运行 `bash scripts/check-readme-sync.sh`，检查所改条目的链接、完整资源和必要适配。涉及文件操作或安装行为时在临时 agent home 验证，包括保留已有修改；只运行受影响的既有测试。新的临时测试与验收记录放仓库之外。
 
-验证当前 checkout 或其导出目录可独立使用；需要网络时只访问所选来源，不取旧 Claude/Codex 分支。按本仓库约定完成代码审查。
+验证当前 checkout 或其导出目录可独立使用；需要网络时只访问所选来源，不取旧 Claude/Codex 分支。使用当前 agent 自带的审查功能检查改动。
 
 完成条件：报告修改的条目、验证结果及剩余限制；用户的安装选择、真实 lessons 和定制内容保持可追溯。

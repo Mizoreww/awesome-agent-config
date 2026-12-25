@@ -11,8 +11,8 @@
 本仓库在上游基线之上增加了 Linux 支持并加固了安全模型，
 相对基线约 +998/−63 行（`scripts/scan.py`、`scripts/server.py` 为主）。
 
-这些修改已提交回上游：[KKKKhazix/khazix-skills#50](https://github.com/KKKKhazix/khazix-skills/pull/50)。
-若上游合并，本目录应重新对齐到合并后的提交。
+这些修改曾提交上游：[KKKKhazix/khazix-skills#50](https://github.com/KKKKhazix/khazix-skills/pull/50)。
+该 PR 于 2026-11-03 关闭，未合并，本目录继续作为定制版维护。
 
 ### 一、Linux 支持（上游仅支持 macOS / Windows）
 

@@ -72,4 +72,4 @@ When making version-level changes to a project (new features, major refactors, a
 
 ## Code Review
 
-Whenever a code review is needed — whether explicitly requested by the user or triggered by a workflow — use the selected `code-review` skill from `mattpocock/skills` when available. If it is absent, explain the prerequisite and review using available tools; install it only when selected. In Codex sessions, do not invoke `adversarial-review` and do not spawn reviewers through `claude -p`; use the Matt Pocock two-axis Standards/Spec review workflow directly.
+Use Codex's built-in review (`/review` or `codex review`), or review the diff directly in the current session. If the user names another review workflow, use that one. Do not start reviewers through `claude -p` unless the user asks for it.
